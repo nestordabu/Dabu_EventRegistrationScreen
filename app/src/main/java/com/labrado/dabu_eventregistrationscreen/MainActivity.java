@@ -10,6 +10,9 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
+    public static final String EXTRA_NAME = "com.example.campusevents.EXTRA_NAME";
+    public static final String EXTRA_EMAIL = "com.example.campusevents.EXTRA_EMAIL";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
