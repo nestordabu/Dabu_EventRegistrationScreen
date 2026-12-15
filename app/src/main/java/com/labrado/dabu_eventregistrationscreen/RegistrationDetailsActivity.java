@@ -8,10 +8,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
+
+import java.util.concurrent.atomic.AtomicReference;
 
 public class RegistrationDetailsActivity extends AppCompatActivity {
 
@@ -23,27 +22,27 @@ public class RegistrationDetailsActivity extends AppCompatActivity {
 
         TextView detailsNameText = findViewById(R.id.detailsNameText);
         TextView detailsEmailText = findViewById(R.id.detailsEmailText);
-        var ref = new Object() {
-            String name = getIntent().getStringExtra(MainActivity.EXTRA_NAME);
-        };
+        AtomicReference<String> name = new AtomicReference<>(getIntent().getStringExtra(MainActivity.EXTRA_NAME));
         String email = getIntent().getStringExtra(MainActivity.EXTRA_EMAIL);
-        if (ref.name == null) {
-            ref.name = "Name not provided";
+
+        if (name.get() == null) {
+            name.set("Name not provided");
         }
         if (email == null) {
             email = "Email not provided";
         }
-        detailsNameText.setText("Registered: " + ref.name);
+        detailsNameText.setText("Registered: " + name);
         detailsEmailText.setText(email);
 
         Button shareButton = findViewById(R.id.shareButton);
         shareButton.setOnClickListener(v -> {
-            if (ref.name == null) {
-                ref.name = "Name not provided";
+            name.set(getIntent().getStringExtra(MainActivity.EXTRA_NAME));
+            if (name.get() == null) {
+                name.set("Name not provided");
             }
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType("text/plain");
-            shareIntent.putExtra(Intent.EXTRA_TEXT, "Registered: " + ref.name);
+            shareIntent.putExtra(Intent.EXTRA_TEXT, "Registered: " + name);
             try {
                 startActivity(Intent.createChooser(shareIntent, "Share registration"));
             } catch (ActivityNotFoundException e) {
@@ -51,6 +50,5 @@ public class RegistrationDetailsActivity extends AppCompatActivity {
                         Toast.LENGTH_SHORT).show();
             }
         });
-
     }
 }
